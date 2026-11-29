@@ -1,0 +1,2003 @@
+{
+  "config": {
+    "seed": 42,
+    "neighbors": 31,
+    "features": [
+      "originp",
+      "responp",
+      "flow_duration",
+      "fwd_pkts_tot",
+      "bwd_pkts_tot",
+      "fwd_data_pkts_tot",
+      "bwd_data_pkts_tot",
+      "fwd_pkts_per_sec",
+      "bwd_pkts_per_sec",
+      "flow_pkts_per_sec",
+      "down_up_ratio",
+      "fwd_header_size_tot",
+      "bwd_header_size_tot",
+      "flow_FIN_flag_count",
+      "flow_SYN_flag_count",
+      "flow_RST_flag_count",
+      "fwd_pkts_payload.avg",
+      "fwd_pkts_payload.std",
+      "bwd_pkts_payload.avg",
+      "bwd_pkts_payload.std",
+      "fwd_iat.min",
+      "fwd_iat.max",
+      "bwd_iat.min",
+      "bwd_iat.max",
+      "payload_bytes_per_second",
+      "fwd_subflow_pkts",
+      "bwd_subflow_pkts",
+      "active.std",
+      "fwd_last_window_size"
+    ],
+    "group_definition": "unordered originh/responh host pair (ports excluded)"
+  },
+  "results": {
+    "stratified_random": {
+      "train_samples": 16000,
+      "test_samples": 4000,
+      "train_groups": 1496,
+      "test_groups": 539,
+      "group_overlap": 296,
+      "knn": {
+        "samples": 4000,
+        "accuracy": 0.7255,
+        "class_counts": {
+          "Benign": 2521,
+          "Background": 1236,
+          "Probing": 167,
+          "Bruteforce": 40,
+          "Bruteforce-XML": 36
+        },
+        "attack_samples": 243,
+        "predicted_attacks": 88,
+        "attack_precision": 0.45454545454545453,
+        "attack_recall": 0.1646090534979424,
+        "attack_f1": 0.24169184290030213,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.6987577639751553,
+            "recall": 0.5461165048543689,
+            "f1-score": 0.6130790190735694,
+            "support": 1236.0
+          },
+          "Benign": {
+            "precision": 0.7423625254582484,
+            "recall": 0.8675128917096391,
+            "f1-score": 0.8000731662703494,
+            "support": 2521.0
+          },
+          "Probing": {
+            "precision": 0.47058823529411764,
+            "recall": 0.04790419161676647,
+            "f1-score": 0.08695652173913043,
+            "support": 167.0
+          },
+          "Bruteforce": {
+            "precision": 0.37142857142857144,
+            "recall": 0.325,
+            "f1-score": 0.3466666666666667,
+            "support": 40.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.5277777777777778,
+            "recall": 0.5277777777777778,
+            "f1-score": 0.5277777777777778,
+            "support": 36.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.7255,
+          "macro avg": {
+            "precision": 0.46848581232231173,
+            "recall": 0.38571856099309204,
+            "f1-score": 0.39575885858791565,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.7119014752761991,
+            "recall": 0.7255,
+            "f1-score": 0.7055346313848961,
+            "support": 4000.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            675,
+            556,
+            0,
+            4,
+            1,
+            0
+          ],
+          [
+            291,
+            2187,
+            9,
+            18,
+            16,
+            0
+          ],
+          [
+            0,
+            159,
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            27,
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            0,
+            19,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 4000,
+        "accuracy": 0.63025,
+        "class_counts": {
+          "Benign": 2521,
+          "Background": 1236,
+          "Probing": 167,
+          "Bruteforce": 40,
+          "Bruteforce-XML": 36
+        },
+        "attack_samples": 243,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": 0.0,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1236.0
+          },
+          "Benign": {
+            "precision": 0.63025,
+            "recall": 1.0,
+            "f1-score": 0.7731942953534734,
+            "support": 2521.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 167.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 40.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 36.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.63025,
+          "macro avg": {
+            "precision": 0.10504166666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.12886571589224557,
+            "support": 4000.0
+          },
+          "weighted avg": {
+            "precision": 0.3972150625,
+            "recall": 0.63025,
+            "f1-score": 0.48730570464652656,
+            "support": 4000.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1236,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2521,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            167,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            36,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        38870.89275,
+        5150.2598125,
+        8.796276584,
+        19.235625,
+        20.166875,
+        8.5314375,
+        16.8380625,
+        1722.9732096882499,
+        1702.965427665,
+        3425.9386373578122,
+        0.8891752316875,
+        657.3375,
+        600.24975,
+        0.5685,
+        0.9373125,
+        0.5098125,
+        52.73511458212499,
+        57.283613719375005,
+        317.110798353125,
+        370.18708131156257,
+        937345.7155972512,
+        5233891.505271184,
+        13781.17227554575,
+        4305082.2278112145,
+        33308.568101385565,
+        13.430787515812499,
+        14.075668668625,
+        122649.13962277395,
+        4699.50825
+      ]
+    },
+    "grouped_fold_1": {
+      "train_samples": 17608,
+      "test_samples": 2392,
+      "train_groups": 1331,
+      "test_groups": 408,
+      "group_overlap": 0,
+      "knn": {
+        "samples": 2392,
+        "accuracy": 0.5886287625418061,
+        "class_counts": {
+          "Benign": 1336,
+          "Background": 1056
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 8,
+        "attack_precision": 0.0,
+        "attack_recall": null,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.5763747454175153,
+            "recall": 0.26799242424242425,
+            "f1-score": 0.3658694246929541,
+            "support": 1056.0
+          },
+          "Benign": {
+            "precision": 0.5942947702060222,
+            "recall": 0.8420658682634731,
+            "f1-score": 0.6968101579436358,
+            "support": 1336.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5886287625418061,
+          "macro avg": {
+            "precision": 0.19511158593725622,
+            "recall": 0.18500971541764955,
+            "f1-score": 0.17711326377276496,
+            "support": 2392.0
+          },
+          "weighted avg": {
+            "precision": 0.5863835886940392,
+            "recall": 0.5886287625418061,
+            "f1-score": 0.5507092322276158,
+            "support": 2392.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            283,
+            768,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            208,
+            1125,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 2392,
+        "accuracy": 0.5585284280936454,
+        "class_counts": {
+          "Benign": 1336,
+          "Background": 1056
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": null,
+        "attack_f1": null,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1056.0
+          },
+          "Benign": {
+            "precision": 0.5585284280936454,
+            "recall": 1.0,
+            "f1-score": 0.7167381974248928,
+            "support": 1336.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5585284280936454,
+          "macro avg": {
+            "precision": 0.09308807134894091,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.11945636623748213,
+            "support": 2392.0
+          },
+          "weighted avg": {
+            "precision": 0.31195400498875847,
+            "recall": 0.5585284280936454,
+            "f1-score": 0.4003186587623983,
+            "support": 2392.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1056,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1336,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        38762.30219218537,
+        5545.175090867788,
+        7.477201145615629,
+        17.364209450249888,
+        18.22983870967742,
+        8.61636756019991,
+        14.994888686960472,
+        1938.9689974044752,
+        1919.6052515162992,
+        3858.574248923273,
+        0.9622154700704226,
+        597.8139482053612,
+        555.6930940481599,
+        0.5452067242162654,
+        0.9482621535665606,
+        0.5405497501135847,
+        50.72483260285098,
+        57.52893486364153,
+        317.8860471998523,
+        369.5734350473648,
+        532348.2571217752,
+        4053757.7637457163,
+        13781.12503313937,
+        3567761.889537425,
+        35687.37841885371,
+        13.452216086778737,
+        14.222244921683325,
+        89572.18399800958,
+        5178.2764652430715
+      ]
+    },
+    "grouped_fold_2": {
+      "train_samples": 19999,
+      "test_samples": 1,
+      "train_groups": 1738,
+      "test_groups": 1,
+      "group_overlap": 0,
+      "knn": {
+        "samples": 1,
+        "accuracy": 1.0,
+        "class_counts": {
+          "Benign": 1
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": null,
+        "attack_f1": null,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 0.16666666666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.16666666666666666,
+            "support": 1.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 1,
+        "accuracy": 1.0,
+        "class_counts": {
+          "Benign": 1
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": null,
+        "attack_f1": null,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 0.16666666666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.16666666666666666,
+            "support": 1.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        38894.02665133257,
+        5198.527326366318,
+        9.839254292964648,
+        18.36726836341817,
+        19.13205660283014,
+        8.142307115355768,
+        15.86894344717236,
+        1735.1413138633932,
+        1717.9737638060406,
+        3453.1150776705335,
+        0.8915225009250464,
+        622.7019350967548,
+        568.7340367018351,
+        0.5669783489174459,
+        0.9368468423421171,
+        0.511775588779439,
+        52.475654633731686,
+        57.11345597149858,
+        314.07928895709784,
+        368.92531677018854,
+        900862.8294297131,
+        5270548.963768482,
+        13656.0843559444,
+        4380462.83375961,
+        32918.01249945817,
+        12.866764471573578,
+        13.430185234411718,
+        118139.73726151863,
+        4714.4141707085355
+      ]
+    },
+    "grouped_fold_3": {
+      "train_samples": 11333,
+      "test_samples": 8667,
+      "train_groups": 1279,
+      "test_groups": 460,
+      "group_overlap": 0,
+      "knn": {
+        "samples": 8667,
+        "accuracy": 0.5315564785969771,
+        "class_counts": {
+          "Benign": 6655,
+          "Background": 1051,
+          "Probing": 837,
+          "Bruteforce": 123,
+          "Bruteforce-XML": 1
+        },
+        "attack_samples": 961,
+        "predicted_attacks": 23,
+        "attack_precision": 0.6086956521739131,
+        "attack_recall": 0.014568158168574402,
+        "attack_f1": 0.028455284552845527,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.137148749677752,
+            "recall": 0.5061845861084682,
+            "f1-score": 0.21582150101419878,
+            "support": 1051.0
+          },
+          "Benign": {
+            "precision": 0.85498426023085,
+            "recall": 0.6121712997746056,
+            "f1-score": 0.7134851138353765,
+            "support": 6655.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 837.0
+          },
+          "Bruteforce": {
+            "precision": 0.047619047619047616,
+            "recall": 0.008130081300813009,
+            "f1-score": 0.013888888888888888,
+            "support": 123.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5315564785969771,
+          "macro avg": {
+            "precision": 0.17329200958794158,
+            "recall": 0.18774766119731445,
+            "f1-score": 0.15719925062307735,
+            "support": 8667.0
+          },
+          "weighted avg": {
+            "precision": 0.673811091566259,
+            "recall": 0.5315564785969771,
+            "f1-score": 0.5742217795631346,
+            "support": 8667.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            532,
+            517,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            2574,
+            4074,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            708,
+            116,
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            64,
+            58,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 8667,
+        "accuracy": 0.767855082496827,
+        "class_counts": {
+          "Benign": 6655,
+          "Background": 1051,
+          "Probing": 837,
+          "Bruteforce": 123,
+          "Bruteforce-XML": 1
+        },
+        "attack_samples": 961,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": 0.0,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1051.0
+          },
+          "Benign": {
+            "precision": 0.767855082496827,
+            "recall": 1.0,
+            "f1-score": 0.8686855501892703,
+            "support": 6655.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 837.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 123.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.767855082496827,
+          "macro avg": {
+            "precision": 0.1279758470828045,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.14478092503154505,
+            "support": 8667.0
+          },
+          "weighted avg": {
+            "precision": 0.589601427716209,
+            "recall": 0.767855082496827,
+            "f1-score": 0.6670246148043837,
+            "support": 8667.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1051,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6655,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            837,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            123,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        35637.76687549634,
+        8782.119738815847,
+        12.303944739962942,
+        13.951645636636371,
+        13.985352510367951,
+        3.212741551222095,
+        11.521574163946,
+        2701.411849579105,
+        2696.0578450768553,
+        5397.469694659226,
+        0.7974850380305303,
+        470.0838259948822,
+        389.7386393717462,
+        0.5030442071825642,
+        0.7996117532868614,
+        0.4896320480014118,
+        45.425969972558015,
+        40.11635961351804,
+        241.8241449644401,
+        279.7473842502427,
+        1115082.889792658,
+        6987862.917012204,
+        15378.710704597814,
+        5839686.021162742,
+        14843.278620380834,
+        6.74892159031148,
+        6.4145131781522995,
+        142351.85790506564,
+        6710.955969293214
+      ]
+    },
+    "grouped_fold_4": {
+      "train_samples": 16430,
+      "test_samples": 3570,
+      "train_groups": 1345,
+      "test_groups": 394,
+      "group_overlap": 0,
+      "knn": {
+        "samples": 3570,
+        "accuracy": 0.4977591036414566,
+        "class_counts": {
+          "Background": 2002,
+          "Benign": 1568
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 8,
+        "attack_precision": 0.0,
+        "attack_recall": null,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.7604938271604939,
+            "recall": 0.15384615384615385,
+            "f1-score": 0.25592023265475694,
+            "support": 2002.0
+          },
+          "Benign": {
+            "precision": 0.4653151726322458,
+            "recall": 0.9368622448979592,
+            "f1-score": 0.6217989417989418,
+            "support": 1568.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.4977591036414566,
+          "macro avg": {
+            "precision": 0.20430149996545663,
+            "recall": 0.18178473312401885,
+            "f1-score": 0.14628652907561646,
+            "support": 3570.0
+          },
+          "weighted avg": {
+            "precision": 0.630846731838283,
+            "recall": 0.4977591036414566,
+            "f1-score": 0.4166199009847518,
+            "support": 3570.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            308,
+            1688,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            97,
+            1469,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 3570,
+        "accuracy": 0.4392156862745098,
+        "class_counts": {
+          "Background": 2002,
+          "Benign": 1568
+        },
+        "attack_samples": 0,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": null,
+        "attack_f1": null,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2002.0
+          },
+          "Benign": {
+            "precision": 0.4392156862745098,
+            "recall": 1.0,
+            "f1-score": 0.6103542234332425,
+            "support": 1568.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.4392156862745098,
+          "macro avg": {
+            "precision": 0.07320261437908497,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.10172570390554042,
+            "support": 3570.0
+          },
+          "weighted avg": {
+            "precision": 0.1929104190695886,
+            "recall": 0.4392156862745098,
+            "f1-score": 0.2680771491157771,
+            "support": 3570.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            2002,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1568,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        38624.842057212416,
+        802.1319537431527,
+        9.9400348347535,
+        20.176567255021304,
+        21.058490566037737,
+        9.514485696895923,
+        17.576445526475958,
+        388.74557743426664,
+        367.9719005497261,
+        756.71747798028,
+        0.8945562608642728,
+        680.2726719415703,
+        625.6491783323189,
+        0.592757151552039,
+        0.8849665246500305,
+        0.4494217894096166,
+        58.76245077601947,
+        62.1143477068168,
+        344.920892627389,
+        397.3137399520998,
+        939503.1836724811,
+        5208353.067315053,
+        14061.164261004626,
+        4259263.270291623,
+        37385.09288842495,
+        14.595723084357882,
+        15.31257850298235,
+        119572.75153759719,
+        1654.2046256847232
+      ]
+    },
+    "grouped_fold_5": {
+      "train_samples": 14630,
+      "test_samples": 5370,
+      "train_groups": 1263,
+      "test_groups": 476,
+      "group_overlap": 0,
+      "knn": {
+        "samples": 5370,
+        "accuracy": 0.5951582867783985,
+        "class_counts": {
+          "Benign": 3045,
+          "Background": 2071,
+          "Bruteforce-XML": 176,
+          "Bruteforce": 78
+        },
+        "attack_samples": 254,
+        "predicted_attacks": 6,
+        "attack_precision": 0.0,
+        "attack_recall": 0.0,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.5883233532934131,
+            "recall": 0.18976339932399808,
+            "f1-score": 0.28696604600219056,
+            "support": 2071.0
+          },
+          "Benign": {
+            "precision": 0.5968909710391823,
+            "recall": 0.9205254515599344,
+            "f1-score": 0.7241958403307066,
+            "support": 3045.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 78.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 176.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5951582867783985,
+          "macro avg": {
+            "precision": 0.19753572072209924,
+            "recall": 0.18504814181398874,
+            "f1-score": 0.1685269810554829,
+            "support": 5370.0
+          },
+          "weighted avg": {
+            "precision": 0.5653539425484113,
+            "recall": 0.5951582867783985,
+            "f1-score": 0.521318997221143,
+            "support": 5370.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            393,
+            1673,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            241,
+            2803,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            32,
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            174,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 5370,
+        "accuracy": 0.5670391061452514,
+        "class_counts": {
+          "Benign": 3045,
+          "Background": 2071,
+          "Bruteforce-XML": 176,
+          "Bruteforce": 78
+        },
+        "attack_samples": 254,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": 0.0,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2071.0
+          },
+          "Benign": {
+            "precision": 0.5670391061452514,
+            "recall": 1.0,
+            "f1-score": 0.7237076648841355,
+            "support": 3045.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 78.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 176.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.5670391061452514,
+          "macro avg": {
+            "precision": 0.09450651769087524,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.12061794414735592,
+            "support": 5370.0
+          },
+          "weighted avg": {
+            "precision": 0.3215333478980057,
+            "recall": 0.5670391061452514,
+            "f1-score": 0.41037054740636736,
+            "support": 5370.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            2071,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3045,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            78,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            176,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "scaler_training_mean": [
+        41872.642857142855,
+        6941.324812030075,
+        10.657337448667121,
+        20.961380724538618,
+        22.03855092276145,
+        9.848257006151742,
+        18.36773752563226,
+        2252.8882465030074,
+        2233.266528302119,
+        4486.154774808271,
+        0.8758392473684211,
+        706.1566643882434,
+        659.0944634313055,
+        0.614149008885851,
+        1.08796992481203,
+        0.56473000683527,
+        52.9969296861244,
+        64.2039036885851,
+        330.8577543665072,
+        405.55092866206434,
+        1134805.7102358355,
+        5473205.962836205,
+        11712.528383258032,
+        4363196.71262231,
+        38561.72740454723,
+        14.959356697607657,
+        15.796322096787422,
+        132125.00938083042,
+        6044.96028708134
+      ]
+    },
+    "grouped_out_of_fold": {
+      "test_samples": 20000,
+      "knn": {
+        "samples": 20000,
+        "accuracy": 0.54945,
+        "class_counts": {
+          "Benign": 12605,
+          "Background": 6180,
+          "Probing": 837,
+          "Bruteforce": 201,
+          "Bruteforce-XML": 177
+        },
+        "attack_samples": 1215,
+        "predicted_attacks": 45,
+        "attack_precision": 0.3111111111111111,
+        "attack_recall": 0.011522633744855968,
+        "attack_f1": 0.022222222222222223,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.27852287341539594,
+            "recall": 0.2453074433656958,
+            "f1-score": 0.2608620837993633,
+            "support": 6180.0
+          },
+          "Benign": {
+            "precision": 0.6527012127894156,
+            "recall": 0.7514478381594605,
+            "f1-score": 0.6986023527676365,
+            "support": 12605.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 837.0
+          },
+          "Bruteforce": {
+            "precision": 0.02631578947368421,
+            "recall": 0.004975124378109453,
+            "f1-score": 0.008368200836820083,
+            "support": 201.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 177.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.54945,
+          "macro avg": {
+            "precision": 0.1595899792797493,
+            "recall": 0.16695506765054427,
+            "f1-score": 0.1613054395673033,
+            "support": 20000.0
+          },
+          "weighted avg": {
+            "precision": 0.497692980930097,
+            "recall": 0.54945,
+            "f1-score": 0.5209846171442163,
+            "support": 20000.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1516,
+            4646,
+            0,
+            13,
+            5,
+            0
+          ],
+          [
+            3120,
+            9472,
+            0,
+            11,
+            2,
+            0
+          ],
+          [
+            708,
+            116,
+            0,
+            13,
+            0,
+            0
+          ],
+          [
+            96,
+            104,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            174,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      },
+      "majority": {
+        "samples": 20000,
+        "accuracy": 0.63025,
+        "class_counts": {
+          "Benign": 12605,
+          "Background": 6180,
+          "Probing": 837,
+          "Bruteforce": 201,
+          "Bruteforce-XML": 177
+        },
+        "attack_samples": 1215,
+        "predicted_attacks": 0,
+        "attack_precision": null,
+        "attack_recall": 0.0,
+        "attack_f1": 0.0,
+        "class_metrics": {
+          "Background": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6180.0
+          },
+          "Benign": {
+            "precision": 0.63025,
+            "recall": 1.0,
+            "f1-score": 0.7731942953534734,
+            "support": 12605.0
+          },
+          "Probing": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 837.0
+          },
+          "Bruteforce": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 201.0
+          },
+          "Bruteforce-XML": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 177.0
+          },
+          "XMRIGCC CryptoMiner": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "accuracy": 0.63025,
+          "macro avg": {
+            "precision": 0.10504166666666666,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.12886571589224557,
+            "support": 20000.0
+          },
+          "weighted avg": {
+            "precision": 0.3972150625,
+            "recall": 0.63025,
+            "f1-score": 0.48730570464652667,
+            "support": 20000.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            6180,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12605,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            837,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            201,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            177,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "label_order": [
+          "Background",
+          "Benign",
+          "Probing",
+          "Bruteforce",
+          "Bruteforce-XML",
+          "XMRIGCC CryptoMiner"
+        ]
+      }
+    }
+  },
+  "dataset_rows": 551999,
+  "evaluated_rows": 20000,
+  "source_sha256": "9faf9f0b7b80a11ad594f7be0c399c1806fa5cac34969a0f7b7cb3a562fe9127",
+  "sampling": "uniform without replacement; seed fixed before outcomes"
+}
